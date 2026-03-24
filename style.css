@@ -1,0 +1,211 @@
+:root {
+    --bg-color: #f4f4f9;
+    --board-bg: #e1b878;
+    --line-color: #4a3320;
+    --text-color: #333;
+    --accent-color: #4a90e2;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Helvetica Neue", Arial, "LiHei Pro", "微軟正黑體", sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.instructions {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.game-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#status {
+    font-size: 1.4rem;
+    font-weight: bold;
+    min-height: 32px;
+}
+
+.black-turn {
+    color: #000;
+}
+
+.white-turn {
+    color: #777;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+}
+
+.win-text-black {
+    color: #000;
+}
+
+.win-text-white {
+    color: #e6b800; /* Use a distinct color for white win to be visible on white bg */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    font-weight: 600;
+}
+
+button:hover {
+    background-color: #357abd;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* Board styling */
+.board-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 0;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    grid-template-rows: repeat(15, 1fr);
+    background-color: var(--board-bg);
+    padding: 15px;
+    border-radius: 6px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    border: 3px solid var(--line-color);
+    width: min(90vw, 450px);
+    height: min(90vw, 450px);
+    gap: 0;
+}
+
+.cell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* Grid lines */
+.cell::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--line-color);
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.cell::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 100%;
+    width: 1.5px;
+    background-color: var(--line-color);
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+/* Piece styling */
+.piece {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 85%;
+    height: 85%;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.2s, background 0.2s;
+    pointer-events: none;
+}
+
+.cell.black .piece {
+    background: radial-gradient(circle at 30% 30%, #555 0%, #000 70%);
+    opacity: 1;
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.cell.white .piece {
+    background: radial-gradient(circle at 30% 30%, #fff 0%, #dcdcdc 70%);
+    opacity: 1;
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+}
+
+/* Hover effects to show ghost piece */
+.board[data-turn="black"] .cell:not(.black):not(.white):hover .piece {
+    opacity: 0.5;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.board[data-turn="white"] .cell:not(.black):not(.white):hover .piece {
+    opacity: 0.6;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px 10px;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    #status {
+        font-size: 1.2rem;
+    }
+    
+    .board {
+        padding: 10px;
+        width: min(95vw, 400px);
+        height: min(95vw, 400px);
+    }
+}
